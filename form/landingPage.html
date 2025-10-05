@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+    <style>
+        body{
+            margin:10px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        header{
+            display: flex;
+            background-color: white;
+            align-items: center;
+            justify-content: space-between;
+        }
+        header #logo{
+            height: 100px;
+            width: auto;
+            border-radius: 8px;
+        }
+        header nav{
+            display: flex;
+            gap: 20px;
+
+        }
+        header a{
+            text-decoration: none;
+            color: black;
+            font-size: large;
+        }
+        header a:hover{
+            color: orange;
+        }
+        header button{
+            background: #FF5722;
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-right: 16px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(255,140,0,0.15);
+            transition: background 0.2s;
+        }
+        #hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #fff;
+        padding: 10px 0 40px 0; /* decreased top and bottom gap */
+        gap: 40px;
+        }
+        .hero-content {
+            max-width: 500px;
+        }
+        #hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        #hero .highlight {
+            color: #FF5722;
+            font-weight: 700;
+        }
+        #hero p {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        #hero .cta {
+            background: #FF5722;
+            color: #fff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-right: 16px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(255,140,0,0.15);
+            transition: background 0.2s;
+        }
+        #hero .cta:hover {
+            background: #ff9800;
+        }
+        #hero .explore {
+            background: #fff;
+            color: #FF5722;
+            border: 2px solid orange;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        #hero .explore:hover {
+            background: orange;
+            color: #fff;
+        }
+        .hero-image {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #services{
+            text-align: center;
+            padding: 0;
+        }
+        #services .highlight {
+            color: #FF5722
+            font-weight: 700;
+        }
+        #services .service-cards{
+            display: flex;
+            background-color: white;
+            gap: 20px;
+            padding: 20px;
+        }
+        #services .card{
+            position: relative;
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            flex:1;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        #services .card img{
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-bottom-right-radius: 20px;
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+        }
+        #simpleSolutions{
+            background-color: #FFF5E6;
+            padding: 20px;
+            margin: 20px;
+        }
+        #simpleSolutions .highlight{
+            color: #FF5722;
+            font-weight: 700;
+            
+        }
+        #simpleSolutions p {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 16px;
+            }
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        .step-circle {
+            width: 36px;
+            height: 36px;
+            background: #FF5722;
+            color: #fff;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        .step h5 {
+            margin: 0;
+            font-size: 1.1rem;
+                ont-weight: 700;
+        }
+        .step-desc {
+            margin: 2px 0 0 0;
+            color: #888;
+            font-size: 0.98rem;
+        }  
+        #simpleSolutions button {
+            background: #FF5722;
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-right: 16px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(255,140,0,0.15);
+            transition: background 0.2s;
+        } 
+        #about {
+            background-color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #333333;
+            font-family: Arial, sans-serif;
+            position: relative;
+            gap: 20px;
+        }
+
+        .about-content {
+            max-width: 50%;
+        }
+
+        .about-content h1 {
+            text-align: left;
+            font-size: 2em;
+            color: #333333;
+            margin-bottom: 10px;
+        }
+
+        .about-content .highlight {
+            color: #FF5722;
+        }
+
+        .about-content p {
+            text-align: justify;
+            line-height: 1.5;
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .about-btn {
+            text-align: left;
+            background-color: #FF5722;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            display: inline-block; /* Ensures proper alignment */
+        }
+
+        .about-btn:hover {
+            background-color: #e64a19;
+        }
+
+        .about-image {
+            max-width: 100%;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+        } 
+        #contactus {
+            background-color: #FF5722;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: -20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        #contactus h2 {
+            margin: 0;
+            font-size: 1.5em;
+        }
+
+        #contactus button {
+            background-color: #FF5722;
+            color: white;
+            border: 2px solid white;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #contactus button:hover {
+            background-color: #e64a19;
+        }
+
+        footer {
+            background-color: #FFF5E6;
+            padding: 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            color: #333333;
+            font-family: Arial, sans-serif;
+            position: relative;
+            z-index: 0;
+        }
+
+        footer div {
+            margin: 0 15px;
+        }
+
+        footer h3 {
+            color: #FF5722;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        footer a {
+            display: block;
+            color: #333333;
+            text-decoration: none;
+            margin: 5px 0;
+        }
+
+        footer a:hover {
+            color: #FF5722;
+        }
+
+        #social-media a {
+            display: block;
+            margin: 5px 0;
+        }
+
+        footer p {
+            text-align: center;
+            width: 100%;
+            margin-top: 20px;
+            font-size: 0.8em;
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+        }
+
+        #social-media {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #social-media img {
+            margin: 5px 0;
+        }
+</style>
+</head>
+<body>
+    <header>
+        <img src="D:\xorient\practice\logo.jpeg" alt="Company Logo" id="logo">
+        <nav>
+            <a href="#hero">Home</a>
+            <a href="#about">About us</a>
+            <a href="#services">Services</a>
+            <a href="#contactus">Contact us</a>
+            <a href="#blog">Blog</a>
+        </nav>
+        <button onclick='/signup'>Sign Up</button>
+    </header>
+    <div id="hero">
+        <div class="hero-content">
+            <h1>
+                We create <span class="highlight">solutions</span> for your business
+            </h1>
+            <p>
+                Our team keeps a keen eye on emerging trends and technologies 
+                to ensure your marketing campaigns remain cutting-edge.
+            </p>
+            <button class="cta">Get Started</button>
+            <button class="explore">Explore more</button>
+        </div>
+        <div class="hero-image">
+            <img src="D:\xorient\practice\hero.jpg" alt="Business Collaboration" style="max-width:100%;height:auto; border-radius:20px;">
+        </div>
+    </div>
+    <div id="services">
+        <h1>We Provide The Best <span class="highlight">Services</span></h1>
+        <p>Let us unleash the full potential of your business with our 
+            data-driven strategies.</p>
+        <div class="service-cards">
+            <div class="card">
+                <img src="D:\xorient\practice\search.jpeg" alt="Service 1" style="background: #fff;">
+                <h3>Seo/Sem</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+                    Voluptatem, quibusdam mollitia incidunt modi 
+                    soluta laborum nisi corrupti. </p>
+            </div>
+            <div class="card">
+                <img src="D:\xorient\practice\marketing.jpeg" alt="Service 2">
+                <h3>Marketing</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+                    Voluptatem, quibusdam mollitia incidunt modi 
+                    soluta laborum nisi corrupti. </p>
+            </div>
+            <div class="card">
+                <img src="D:\xorient\practice\campaign.jpeg" alt="Service 3">
+                <h3>Viral Campaign</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+                    Voluptatem, quibusdam mollitia incidunt modi 
+                    soluta laborum nisi corrupti. </p>
+            </div>
+            <div class="card">
+                <img src="D:\xorient\practice\others.jpeg" alt="Service 4">
+                <h3>Others</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+                    Voluptatem, quibusdam mollitia incidunt modi 
+                    soluta laborum nisi corrupti. </p>
+            </div>
+        </div>
+        <div id="simpleSolutions" style="display: flex; align-items: center; gap: 40px; background: #FFF5E6; border-radius: 20px; box-shadow: 0 2px 8px rgba(255,140,0,0.10); padding: 40px 30px;">
+            <div style="flex: 1; display: flex; justify-content: center;">
+                <img src="D:\xorient\practice\simpleSolutions.png" alt="Person on orange chair" style="width: 100%; max-width: 100%; border-radius: 20px;">
+            </div>
+            <div style="flex: 2;">
+                <h1>Simple <span class="highlight">Solutions!</span></h1>
+            <p>We offer simple solutions to complex problems, 
+                making it easy for you to achieve your goals.</p>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-circle">1</div>
+                    <div>
+                        <h5>Contact us</h5>
+                        <p class="step-desc">Contact us to boost your brand visibility</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">2</div>
+                    <div>
+                        <h5>Consult</h5>
+                        <p class="step-desc">Always available to answer your questions</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">3</div>
+                    <div>
+                        <h5>Place order</h5>
+                        <p class="step-desc">Buy our package today to proceed</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-circle">4</div>
+                    <div>
+                        <h5>Payment</h5>
+                        <p class="step-desc">We receive payments in all types of banking</p>
+                    </div>
+                </div>
+            </div>
+            <button>Get Started</button>
+            <button>Read more</button>
+        </div>
+    </div>
+    <div id="about">
+        <div class="about-content">
+            <h1>
+                Our <span class="highlight">Agency</span>
+            </h1>
+            <p>
+                We believe in the power of data. Our analytics-driven approach allows us to make informed
+                decisions and optimize your marketing efforts for maximum ROI. Let’s turn your data into actionable insights.
+                Tailored Solutions for Your Business.
+            </p>
+            <button class="about-btn">Read more</button>
+        </div>
+        <div class="about-image">
+            <img src="D:\xorient\practice\about.jpg" alt="About Image">
+        </div>
+    </div>
+    </div>
+    <div id="blog" style="margin: 40px 0;">
+        <h2 style="text-align: center; font-size: 2rem; font-weight: 700; margin-bottom: 8px;">
+            What <span style="color: #FF5722;">Clients</span> Say!
+        </h2>
+        <p style="text-align: center; color: #888; font-size: 1rem; margin-bottom: 32px;">
+            See how our digital marketing agency helped clients achieve 
+            their goals.
+        </p>
+        <section id="testimonials" style="display: flex; gap: 24px; justify-content: center;">
+            <div class="testimonial-card" style="background: #fff; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.10); padding: 24px 20px; max-width: 320px; text-align: left; display: flex; flex-direction: column; align-items: flex-start;">
+                <img src="D:\xorient\practice\profile.jpeg" alt="Client 1" style="width: 60px; height: 60px; border-radius: 50%; margin-bottom: 12px;">
+                <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; color: #222;">John Doe</h3>
+                <p style="color: #555; font-size: 1rem; margin-bottom: 0;">
+                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+                    Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+                </p>
+            </div>
+            <div class="testimonial-card" style="background: #fff; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.10); padding: 24px 20px; max-width: 320px; text-align: left; display: flex; flex-direction: column; align-items: flex-start;">
+                <img src="D:\xorient\practice\profile.jpeg" alt="Client 2" style="width: 60px; height: 60px; border-radius: 50%; margin-bottom: 12px;">
+                <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; color: #222;">Jane Smith</h3>
+                <p style="color: #555; font-size: 1rem; margin-bottom: 0;">
+                    "Ut enim ad minim veniam, quis nostrud exercitation ullamco 
+                    laboris nisi ut aliquip ex ea commodo consequat."
+                </p>
+            </div>
+            <div class="testimonial-card" style="background: #fff; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.10); padding: 24px 20px; max-width: 320px; text-align: left; display: flex; flex-direction: column; align-items: flex-start;">
+                <img src="D:\xorient\practice\profile.jpeg" alt="Client 3" style="width: 60px; height: 60px; border-radius: 50%; margin-bottom: 12px;">
+                <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; color: #222;">Mike Johnson</h3>
+                <p style="color: #555; font-size: 1rem; margin-bottom: 0;">
+                    "Duis aute irure dolor in reprehenderit in voluptate velit 
+                    esse cillum dolore eu fugiat nulla pariatur."
+                </p>
+            </div>
+        </section>
+    </div>
+ <div id="contactus">
+    <h2>Ready to get started?</h2>
+    <button>Contact Us</button>
+</div>
+<footer>
+    <div id="social-media">
+        <h3>BrandBuzz</h3>
+        <a href="#"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook" width="32" height="32"></a>
+        <a href="#"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/twitter.svg" alt="Twitter" width="32" height="32"></a>
+    </div>
+    <div id="footer-links">
+        <h3>Company</h3>
+        <a href="/">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#careers">Careers</a>
+        <a href="#team">Team</a>
+    </div>
+    <div id="designs">
+        <h3>Designs</h3>
+        <a href="#design">Design Concepts</a>
+        <a href="#projects">Projects</a>
+        <a href="#pricing">Pricing</a>
+    </div>
+    <div id="resources">
+        <h3>Resources</h3>
+        <a href="#blog">Blog</a>
+        <a href="#find-designer">Find a Designer</a>
+        <a href="#awards">Awards</a>
+        <a href="#affiliates">Affiliates</a>
+    </div>
+    <p>&copy; All rights reserved 2025</p>
+</footer>
+</body>
+</html>
